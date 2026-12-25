@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARA — Slow Journeys to Extraordinary Places</title>
+  <meta name="description" content="Curated slow-travel itineraries, boutique heritage stays, and unforgettable coastal, alpine, cultural, and desert journeys." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Solara Travel Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">SOLARA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#itinerary">Itineraries</a>
+        <a href="#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="saved-btn" id="openDrawerBtn" type="button" aria-label="Open saved trips drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="saved-label">Saved</span>
+          <span class="saved-count" id="savedCount">0</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm header-cta" id="openPlanModalBtn" type="button">
+          Plan a Trip
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav-links">
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#itinerary">Itineraries</a>
+        <a href="#journal">Journal</a>
+        <button class="btn btn-primary mobile-plan-btn" type="button" id="mobilePlanBtn">Plan a Trip</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Hero showcase">
+      <div class="hero-media">
+        <img src="assets/hero.jpg" alt="Golden-hour aerial view of terraced Mediterranean coastal cliffs and calm turquoise sea" class="hero-img" id="heroImg" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <p class="eyebrow eyebrow-light">Bespoke Slow Travel &middot; Curated Collections</p>
+          <h1 class="hero-title">
+            Wander slowly through <em>sunlit shores</em> &amp; timeless valleys.
+          </h1>
+          <p class="hero-subtitle">
+            Thoughtfully paced journeys crafted with local artisans, boutique heritage stays, and unforgettable seasonal moments across the globe.
+          </p>
+        </div>
+
+        <!-- Floating Search / Filter Bar -->
+        <form class="search-bar reveal" id="heroSearchForm" aria-label="Filter destinations">
+          <div class="search-field">
+            <label for="searchInput">Destination</label>
+            <input type="text" id="searchInput" placeholder="Amalfi, Kyoto, Alps..." autocomplete="off" />
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field">
+            <label for="seasonSelect">Best Season</label>
+            <select id="seasonSelect">
+              <option value="all">Any season</option>
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field">
+            <label for="styleSelect">Travel Style</label>
+            <select id="styleSelect">
+              <option value="all">All styles</option>
+              <option value="Coastal">Coastal</option>
+              <option value="Alpine">Alpine</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Desert">Desert</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent search-submit">
+            <span>Explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Quiet Stats Strip -->
+        <div class="hero-stats reveal">
+          <div class="hero-stat">
+            <span class="stat-value">42+</span>
+            <span class="stat-label">Curated Regions</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-value">4.96</span>
+            <span class="stat-label">Guest Rating</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Tailor-Made Pacing</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#destinations" class="scroll-indicator" aria-label="Scroll to destinations">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- Philosophy Band -->
+    <section class="philosophy">
+      <div class="container philosophy-inner reveal">
+        <p class="eyebrow">The Solara Approach</p>
+        <blockquote class="philosophy-quote">
+          &ldquo;We trade rushed checklists for <em>unhurried mornings</em>, private tables overlooking the water, and the rare warmth of places known by heart.&rdquo;
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Curated Destinations -->
+    <section class="section destinations" id="destinations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">Curated Destinations</p>
+            <h2 class="section-title">Where will the season take you?</h2>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter destinations by category">
+            <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="pill" type="button" data-filter="Coastal" role="tab" aria-selected="false">Coastal</button>
+            <button class="pill" type="button" data-filter="Alpine" role="tab" aria-selected="false">Alpine</button>
+            <button class="pill" type="button" data-filter="Cultural" role="tab" aria-selected="false">Cultural</button>
+            <button class="pill" type="button" data-filter="Desert" role="tab" aria-selected="false">Desert</button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFiltersBar" hidden>
+          <span id="resultsSummary"></span>
+          <button type="button" class="link-btn" id="resetFiltersBtn">Reset filters</button>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid" aria-live="polite">
+          <!-- Cards populated cleanly by script.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No matching journeys yet</h3>
+          <p>Try widening your search or clearing the season filter to view our full collection.</p>
+          <button type="button" class="btn btn-outline" id="emptyResetBtn">Show all destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Experiences -->
+    <section class="section experiences" id="experiences">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">Signature Experiences</p>
+            <h2 class="section-title">Designed beyond the guidebook</h2>
+          </div>
+          <p class="section-aside">
+            Every journey pairs iconic landscapes with quiet, private access—arranged directly with hosts, sailors, historians, and chefs.
+          </p>
+        </div>
+
+        <div class="experiences-layout">
+          <div class="experience-feature reveal">
+            <div class="experience-img-wrap">
+              <img src="assets/experience-dining.jpg" alt="Candlelit Mediterranean cliffside terrace dinner overlooking the sea at sunset" loading="lazy" />
+            </div>
+            <div class="experience-feature-body">
+              <span class="badge-soft">Featured Ritual</span>
+              <h3>Candlelit Cliffside &amp; Vineyard Tables</h3>
+              <p>
+                Dine beneath olive branches on private stone terraces as the sun dips into the sea, with seasonal tasting menus sourced from family farms minutes away.
+              </p>
+              <button type="button" class="link-arrow" data-open-plan="Amalfi Coast, Italy">
+                Include in my journey
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="experience-list">
+            <article class="exp-card reveal">
+              <div class="exp-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 16s3-2 5-2 4 2 6 2 4-2 6-2 3 2 3 2"/>
+                  <path d="M4 12l3-7h10l3 7"/>
+                  <path d="M12 5V3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Private Wooden Boat Charters</h3>
+                <p>Skip the crowded ferries. Glide into hidden limestone coves aboard a restored gozzo or sailing yacht with your own local captain.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal">
+              <div class="exp-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                  <path d="M9 21v-6h6v6"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Heritage Riads &amp; Timber Chalets</h3>
+                <p>Stay inside restored 17th-century palaces, serene Kyoto machiya townhouses, and architect-designed alpine sanctuaries.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal">
+              <div class="exp-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                  <path d="M19 3v4M21 5h-4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Desert Camps &amp; Aurora Nights</h3>
+                <p>Fall asleep beneath crystal-clear skies—from lantern-lit Berber tents in the Sahara to geothermal pools under Arctic lights.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Interactive Itinerary -->
+    <section class="section itinerary" id="itinerary">
+      <div class="container">
+        <div class="itinerary-shell">
+          <div class="itinerary-visual reveal">
+            <img src="assets/amalfi.jpg" alt="Sunlit Amalfi Coast cliffside village overlooking calm Mediterranean sea" loading="lazy" />
+            <div class="itinerary-caption">
+              <span class="caption-label">Flagship Journey</span>
+              <span class="caption-title">Amalfi, Ravello &amp; Capri</span>
+              <span class="caption-meta" id="itineraryMeta">7 Days &middot; Private Transfers &middot; Boutique Villas</span>
+            </div>
+          </div>
+
+          <div class="itinerary-panel reveal">
+            <p class="eyebrow">Sample Itinerary</p>
+            <h2 class="section-title">The Amalfi Slow Escape</h2>
+            <p class="itinerary-intro">
+              Toggle between pacing options to see how we balance quiet coastal recovery, cultural discovery, and effortless logistics.
+            </p>
+
+            <div class="duration-tabs" role="tablist" aria-label="Select itinerary length">
+              <button class="tab-btn active" type="button" data-days="3" role="tab" aria-selected="true">3 Days</button>
+              <button class="tab-btn" type="button" data-days="5" role="tab" aria-selected="false">5 Days</button>
+              <button class="tab-btn" type="button" data-days="7" role="tab" aria-selected="false">7 Days</button>
+            </div>
+
+            <ol class="timeline" id="itineraryTimeline" aria-live="polite">
+              <!-- Populated by script.js -->
+            </ol>
+
+            <div class="itinerary-footer">
+              <div>
+                <span class="price-label">Estimated from</span>
+                <strong class="price-value" id="itineraryPrice">$1,890 <small>/ guest</small></strong>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-plan="Amalfi Coast, Italy">
+                Customize This Trip
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Traveler Journal & Testimonials -->
+    <section class="section journal" id="journal">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">Traveler Journal</p>
+            <h2 class="section-title">Notes from recent journeys</h2>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="quote-text">
+              &ldquo;Waking up above the clouds in Zermatt with a private sunrise breakfast and zero tour-bus crowds completely redefined what a holiday feels like.&rdquo;
+            </p>
+            <div class="quote-author">
+              <strong>Elena &amp; Marco Bellini</strong>
+              <span>Swiss Alps &middot; Autumn Journey</span>
+            </div>
+          </article>
+
+          <article class="quote-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="quote-text">
+              &ldquo;Every Kyoto ryokan, tea master, and hidden garden walk felt deeply personal. We returned home rested, inspired, and already dreaming of Morocco.&rdquo;
+            </p>
+            <div class="quote-author">
+              <strong>Maya Takahashi</strong>
+              <span>Kyoto &middot; 6-Day Cultural Immersion</span>
+            </div>
+          </article>
+
+          <article class="quote-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="quote-text">
+              &ldquo;Our wooden boat anchored in a silent emerald cove off Capri while lunch arrived straight from a family vineyard. Pure, effortless magic.&rdquo;
+            </p>
+            <div class="quote-author">
+              <strong>Daniel &amp; Claire Brooks</strong>
+              <span>Amalfi Coast &middot; Summer Escape</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter">
+      <div class="container newsletter-inner reveal">
+        <div class="newsletter-copy">
+          <p class="eyebrow eyebrow-light">Seasonal Dispatches</p>
+          <h2>Quiet escapes, delivered once a month.</h2>
+          <p>First access to boutique openings, seasonal coastal routes, and private villa releases. No noise—only places worth the flight.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <div class="newsletter-input-group">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-accent">Subscribe</button>
+          </div>
+          <p class="form-note" id="newsletterMessage" aria-live="polite">Join 18,000+ thoughtful travelers. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">SOLARA</span>
+        </a>
+        <p>
+          Independent travel atelier crafting slow, design-forward journeys across Europe, Japan, North Africa, and the Arctic North.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#destinations">All Destinations</a>
+        <a href="#experiences">Signature Experiences</a>
+        <a href="#itinerary">Sample Itineraries</a>
+        <a href="#journal">Traveler Journal</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Regions</h4>
+        <a href="#destinations" data-quick-filter="Coastal">Mediterranean Coast</a>
+        <a href="#destinations" data-quick-filter="Alpine">Swiss Alps &amp; Iceland</a>
+        <a href="#destinations" data-quick-filter="Cultural">Kyoto &amp; Japan</a>
+        <a href="#destinations" data-quick-filter="Desert">Morocco &amp; Sahara</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Concierge</h4>
+        <a href="mailto:hello@solaratravel.co">hello@solaratravel.co</a>
+        <span>+1 (212) 555-0194</span>
+        <span>Mon–Sat &middot; 9am–7pm EST</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Solara Travel Atelier. Crafted for unhurried exploration.</span>
+      <div class="footer-links">
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Sustainability</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Destination Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card detail-modal-card">
+      <button class="modal-close" type="button" data-close-modal="detailModal" aria-label="Close destination details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Plan a Trip Modal -->
+  <div class="modal-backdrop" id="planModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <div class="modal-card plan-modal-card">
+      <button class="modal-close" type="button" data-close-modal="planModal" aria-label="Close trip planner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div id="planFormWrap">
+        <p class="eyebrow">Tailor-Made Inquiry</p>
+        <h2 id="planModalTitle" class="modal-title">Start planning your journey</h2>
+        <p class="modal-subtitle">Share a few details and our destination specialist will send a bespoke itinerary draft within 24 hours.</p>
+
+        <form id="planTripForm" class="plan-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planName">Full Name</label>
+              <input type="text" id="planName" placeholder="Clara Bennett" required />
+            </div>
+            <div class="form-group">
+              <label for="planEmail">Email Address</label>
+              <input type="email" id="planEmail" placeholder="clara@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planDestination">Preferred Destination</label>
+              <select id="planDestination" required>
+                <option value="Amalfi Coast, Italy">Amalfi Coast, Italy</option>
+                <option value="Kyoto, Japan">Kyoto, Japan</option>
+                <option value="Zermatt, Swiss Alps">Zermatt, Swiss Alps</option>
+                <option value="Santorini, Greece">Santorini, Greece</option>
+                <option value="Marrakech & Sahara, Morocco">Marrakech &amp; Sahara, Morocco</option>
+                <option value="Iceland Highlands">Iceland Highlands</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="planGuests">Travelers</label>
+              <select id="planGuests">
+                <option value="1">1 Traveler (Solo)</option>
+                <option value="2" selected>2 Travelers</option>
+                <option value="4">3–4 Travelers</option>
+                <option value="6">5+ Group / Family</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="planMonth">Preferred Month</label>
+              <input type="month" id="planMonth" />
+            </div>
+            <div class="form-group">
+              <label for="planPace">Pace &amp; Comfort</label>
+              <select id="planPace">
+                <option value="Boutique Luxury">Boutique Luxury</option>
+                <option value="Signature Curated">Signature Curated</option>
+                <option value="Private Villas & Charters">Private Villas &amp; Charters</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="planNotes">Special Occasion or Wishes</label>
+            <textarea id="planNotes" rows="3" placeholder="Tell us what makes this trip unforgettable (honeymoon, culinary focus, scenic rail, slow mornings...)"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Itinerary Request</button>
+        </form>
+      </div>
+
+      <div class="plan-confirmation" id="planConfirmation" hidden>
+        <div class="confirm-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3>Your journey request is received</h3>
+        <p id="planConfirmText"></p>
+        <button type="button" class="btn btn-outline" data-close-modal="planModal">Return to exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Saved Trips Drawer -->
+  <div class="drawer-backdrop" id="tripDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Saved trips">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Your Shortlist</p>
+          <h2>Saved Trips</h2>
+        </div>
+        <button class="modal-close" type="button" id="closeDrawerBtn" aria-label="Close saved trips">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawerItems">
+        <!-- Populated by script.js -->
+      </div>
+
+      <div class="drawer-footer" id="drawerFooter" hidden>
+        <div class="guest-stepper">
+          <span>Travelers</span>
+          <div class="stepper-controls">
+            <button type="button" id="decGuestBtn" aria-label="Decrease travelers">&minus;</button>
+            <strong id="drawerGuestCount">2</strong>
+            <button type="button" id="incGuestBtn" aria-label="Increase travelers">+</button>
+          </div>
+        </div>
+        <div class="drawer-total">
+          <span>Estimated trip total</span>
+          <strong id="drawerTotalPrice">$0</strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="drawerPlanBtn">
+          Request Shortlist Itinerary
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
